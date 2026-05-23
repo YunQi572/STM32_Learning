@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>环境数据面板</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #1f2937;
+      background:
+        linear-gradient(135deg, #f7fbff 0%, #eef7f1 45%, #fff8ed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .dashboard {
+      width: min(920px, 100%);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      box-shadow: 0 18px 42px rgba(31, 41, 55, 0.1);
+      padding: 28px;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: 0;
+      color: #111827;
+    }
+
+    .time-box {
+      text-align: right;
+      min-width: 220px;
+    }
+
+    .time-label {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    #timestamp {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f766e;
+      white-space: nowrap;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .card {
+      min-height: 150px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      color: #64748b;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .value {
+      font-size: clamp(34px, 6vw, 48px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: #111827;
+    }
+
+    .unit {
+      color: #64748b;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .hint {
+      margin-top: 16px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .temperature {
+      border-top: 4px solid #ef4444;
+    }
+
+    .light {
+      border-top: 4px solid #f59e0b;
+    }
+
+    .humidity {
+      border-top: 4px solid #2563eb;
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        padding: 22px;
+      }
+
+      .header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .time-box {
+        min-width: 0;
+        text-align: left;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard">
+    <section class="header" aria-label="环境数据概览">
+      <div>
+        <h1>环境数据面板</h1>
+      </div>
+      <div class="time-box">
+        <p class="time-label">当前时间戳</p>
+        <p id="timestamp">--</p>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="当前环境数据">
+      <article class="card temperature">
+        <p class="card-title">当前温度</p>
+        <div class="value-row">
+          <span class="value" id="temperature">26.5</span>
+          <span class="unit">°C</span>
+        </div>
+        <p class="hint">室内环境温度</p>
+      </article>
+
+      <article class="card light">
+        <p class="card-title">当前亮度</p>
+        <div class="value-row">
+          <span class="value" id="brightness">620</span>
+          <span class="unit">lx</span>
+        </div>
+        <p class="hint">光照强度</p>
+      </article>
+
+      <article class="card humidity">
+        <p class="card-title">当前湿度</p>
+        <div class="value-row">
+          <span class="value" id="humidity">58</span>
+          <span class="unit">%</span>
+        </div>
+        <p class="hint">空气相对湿度</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    function updateTimestamp() {
+      const now = new Date();
+      const formatted = now.toLocaleString("zh-CN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+
+      document.getElementById("timestamp").textContent = formatted;
+    }
+
+    updateTimestamp();
+    setInterval(updateTimestamp, 1000);
+  </script>
+</body>
+</html>

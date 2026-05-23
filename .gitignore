@@ -1,0 +1,48 @@
+# Photos and screenshots
+**/照片/
+**/图片/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.gif
+*.webp
+*.heic
+*.tif
+*.tiff
+
+# Keil/embedded build outputs
+**/Obj/
+**/Listings/
+**/Objects/
+**/RTE/
+*.o
+*.d
+*.crf
+*.lst
+*.lnp
+*.map
+*.axf
+*.hex
+*.htm
+*.dep
+*.build_log.htm
+*.sct
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Archives and generated packages
+*.zip
+*.rar
+*.7z
+
+# Logs and local editor files
+*.log
+*.bak
+*.Bak
+*.tmp
+*.swp
+Thumbs.db
+.DS_Store
